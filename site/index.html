@@ -3,59 +3,57 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tonight's programme: films picked from films you like</title>
-<meta name="description" content="Put films you like on the marquee and get twelve more, with the reason for each.">
-<meta name="theme-color" content="#c8102e">
+<meta name="description" content="Name films you like and get twelve more, with the reason for each.">
+<meta name="theme-color" content="#5a1746">
 <style>
-@font-face{font-family:League;src:url(league.woff2);font-display:swap}
-@font-face{font-family:Barlow;src:url(barlow5.woff2);font-weight:500;font-display:swap}
-@font-face{font-family:Barlow;src:url(barlow7.woff2);font-weight:700;font-display:swap}
-*{box-sizing:border-box;margin:0}
-body{font:500 17px/1.5 Barlow,system-ui,sans-serif;color:#111;background:#fff}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid #1746d1;outline-offset:2px}
-.w{max-width:1160px;margin:auto;padding:0 22px}
-.big{font-family:League,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.95;letter-spacing:.015em}
-.front{background:#c8102e;color:#fff;padding:34px 0 0}
-.front h1{font-size:clamp(46px,8vw,104px)}
-.front p{font-size:19px;max-width:36em;margin:10px 0 24px}
-.board{background:#fff;color:#111;border:12px solid #111;border-bottom-width:20px;box-shadow:0 0 0 5px #ffc72c;margin-bottom:44px}
-.rail{display:flex;align-items:center;min-height:clamp(66px,9vw,104px);border-bottom:4px solid #111;padding:6px 8px 6px 18px;gap:12px}
-.rail:last-child{border:0}
-.rail .t{flex:1;min-width:0;font-size:clamp(32px,6vw,78px);overflow-wrap:anywhere}
-.rail small{font-size:.42em;margin-left:.35em}
-.rail button{min-width:44px;min-height:44px;border:0;background:none;font-size:26px;line-height:1}
-.rail button:hover{background:#111;color:#fff}
-.find{position:relative;flex:1}
-.find input{width:100%;min-height:56px;border:0;background:none;font-family:League,Impact,sans-serif;text-transform:uppercase;font-size:clamp(28px,5vw,60px);outline-offset:-3px}
-.find input::placeholder{color:#767676;opacity:1}
-.list{position:absolute;z-index:5;left:-8px;right:0;top:100%;background:#111;color:#fff;list-style:none;padding:0}
-.list li{padding:11px 16px;min-height:44px;cursor:pointer;display:flex;justify-content:space-between;gap:16px}
-.list li[aria-selected=true]{background:#ffc72c;color:#111}
-.start{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-bottom:40px;margin-top:-14px}
-.start button,.again{min-height:44px;border:0;background:#111;color:#fff;padding:0 18px;font-weight:700}
-.start button:hover,.again:hover{background:#ffc72c;color:#111}
-.opts{background:#ffc72c;padding:16px 0}
-.opts .w{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
-.opts label{display:flex;gap:10px;align-items:center;font-weight:700}
-.opts select{min-height:44px;border:3px solid #111;background:#fff;padding:0 10px;border-radius:0;font-weight:500;max-width:100%}
-.show{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;padding-top:26px;padding-bottom:60px}
-.film{padding:24px 0;border-bottom:4px solid #111;display:flex;flex-direction:column;gap:9px}
-.film h2{font-size:clamp(36px,4.6vw,58px);overflow-wrap:anywhere}
-.film .why{font-weight:700;color:#b00d27}
-.film .act{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
-.film .act button{min-height:44px;border:3px solid #111;background:#fff;padding:0 16px;font-weight:700}
-.film .act button:hover{background:#111;color:#fff}
-.none{grid-column:1/-1;padding:44px 0;font-size:22px}
-footer{background:#111;color:#fff;padding:30px 0}
-footer p{max-width:60em}
-@media(max-width:760px){.show{grid-template-columns:1fr}.board{border-width:8px;border-bottom-width:14px}.rail{padding-left:10px}.opts label{width:100%;justify-content:space-between}}
+@font-face{font-family:Outfit;src:url(outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--spring:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1)}
+*{box-sizing:border-box;margin:0;min-width:0}[hidden]{display:none!important}
+body{font:400 17px/1.55 Outfit,system-ui,sans-serif;color:#fff6f0;background:#140a1c;min-height:100dvh;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0}
+:focus-visible{outline:3px solid #ffd58a;outline-offset:3px}
+.w{max-width:1180px;margin:auto;padding:0 max(4vw,18px)}
+.air{position:fixed;inset:0;width:100%;height:100%;z-index:-1}.air+.still{position:fixed;inset:0;z-index:-2;background:linear-gradient(130deg,#3a1046,#8d2140 45%,#1b2a6b)}
+.front{padding:clamp(36px,7vw,84px) 0 0;text-align:center;position:relative;z-index:3}
+.front h1{font-size:clamp(44px,8.4vw,100px);font-weight:600;line-height:.98;letter-spacing:-.05em}
+.front p{font-size:clamp(17px,2vw,21px);max-width:32em;margin:16px auto 30px}
+.board{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:860px;margin:auto}
+.rail{display:flex;align-items:center;gap:6px;padding:4px 6px 4px 24px;min-height:60px;border-radius:30px;background:rgb(255 255 255/.16);box-shadow:inset 0 0 0 1px rgb(255 255 255/.22),0 10px 30px rgb(0 0 0/.2);animation:land .7s var(--spring)}
+@keyframes land{from{transform:scale(.7);opacity:0}}
+.rail .t{font-size:21px;font-weight:600;overflow-wrap:anywhere}.rail small{font-size:15px;font-weight:400;margin-left:.5em;opacity:.85}
+.rail button{width:44px;height:44px;border-radius:50%;background:none;font-size:17px;transition:transform .5s var(--spring)}.rail button:hover{background:rgb(255 255 255/.18);transform:rotate(90deg)}
+.rail:last-child{flex:1 0 100%;order:-1;padding:0;border-radius:36px;background:rgb(255 255 255/.94);color:#22102e;box-shadow:0 20px 60px rgb(0 0 0/.32);animation:none}
+.find{position:relative;flex:1}.find input{width:100%;min-height:72px;border:0;background:none;padding:0 30px;font-size:clamp(20px,3vw,26px);font-weight:500;border-radius:36px}
+.find input::placeholder{color:#6d5a7a;opacity:1}
+.list{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 10px);text-align:left;background:#2a1636;color:#fff;list-style:none;padding:8px;border-radius:28px;box-shadow:0 30px 70px rgb(0 0 0/.5);animation:drop .45s var(--spring)}
+@keyframes drop{from{transform:translateY(-10px) scale(.97);opacity:0}}
+.list li{padding:11px 20px;min-height:46px;border-radius:22px;cursor:pointer;display:flex;justify-content:space-between;gap:16px}
+.list li[aria-selected=true]{background:linear-gradient(100deg,#ff6f61,#d0459b)}
+.start{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:22px 0 0;min-height:66px}
+.start button,.again,.film .act button{min-height:44px;border-radius:22px;padding:0 20px;font-weight:600;background:rgb(255 255 255/.15);box-shadow:inset 0 0 0 1px rgb(255 255 255/.2);transition:transform .5s var(--spring),background .25s}
+.start button:hover,.film .act button:hover{background:rgb(255 255 255/.28);transform:translateY(-2px)}.start button:active,.film .act button:active{transform:scale(.94)}
+.opts .w{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:center;padding-top:26px}
+.opts label{display:flex;gap:10px;align-items:center}
+.opts select{min-height:44px;border:0;border-radius:22px;background:rgb(20 8 30/.42);box-shadow:inset 0 0 0 1px rgb(255 255 255/.18);padding:0 16px;font-weight:500;max-width:100%}.opts option{background:#2a1636;color:#fff}
+.show{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px;padding-top:44px;padding-bottom:70px}
+.film{display:flex;flex-direction:column;gap:9px;padding:92px 24px 22px;border-radius:32px;position:relative;isolation:isolate;overflow:hidden;background:#1d1028;box-shadow:0 18px 44px rgb(0 0 0/.32);transition:transform .6s var(--spring);animation:rise .8s var(--spring) backwards;animation-delay:calc(var(--n)*45ms)}
+@keyframes rise{from{transform:translateY(44px) scale(.94);opacity:0}}
+.film:hover{transform:translateY(-6px)}
+.film::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(70% 46% at 78% 4%,hsl(var(--h2) 95% 72%),transparent),radial-gradient(90% 60% at 8% 0,hsl(var(--h) 85% 56%),transparent 85%),linear-gradient(hsl(var(--h) 60% 34%),#1d1028 58%)}
+.film h2{font-size:27px;font-weight:600;line-height:1.08;letter-spacing:-.03em;overflow-wrap:anywhere;text-shadow:0 1px 14px rgb(20 8 30/.55)}
+.film .why{font-weight:600;color:#ffd9a3}.film .meta{color:#eadff0}.film .plot{color:#d9cde0;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.film .act{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px}
+.none{grid-column:1/-1;padding:44px 0;font-size:20px;text-align:center}
+footer{padding:0 0 46px;font-size:15px}footer p{max-width:60em;margin:auto;padding:20px 26px;border-radius:26px;background:rgb(20 8 30/.62)}
+@media(max-width:640px){.opts label{width:100%;justify-content:space-between}.opts select{width:62%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<canvas class="air" id="air" aria-hidden="true" data-fluid="#3a1046,#a02648,#e0643c,#1e2f7d,#6a1f86"></canvas><div class="still"></div>
 <header class="front"><div class="w">
-  <h1 class="big">What's on tonight?</h1>
-  <p>Put up a film you like, or a few. You get twelve more, each with the reason it was picked.</p>
+  <h1>What's on tonight?</h1>
+  <p>Name a film you like, or a few. You get twelve more, each with the reason it was picked.</p>
   <div class="board" id="board"></div>
   <div class="start" id="start"></div>
 </div></header>
@@ -66,7 +64,7 @@ footer p{max-width:60em}
 </div></section>
 <main class="w show" id="show" aria-live="polite"></main>
 <footer><div class="w"><p>4,798 films up to early 2017, compared by director, cast, themes, genre and plot. Your choices are saved in this browser only. Film data comes from The Movie Database (TMDB). This project is not endorsed or certified by TMDB.</p></div></footer>
-<script src="data.js"></script><script src="recommend.js"></script>
+<script src="data.js"></script><script src="recommend.js"></script><script src="fluid.js"></script>
 <script>
 const D = window.DATA, $ = id => document.getElementById(id), KEY = 'programme';
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
@@ -79,11 +77,11 @@ const lang = new Intl.DisplayNames(['en'], { type: 'language' });
 const and = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1);
 
 function like(i) { if (!S.liked.includes(i)) S.liked.push(i); if (S.liked.length > 6) S.liked.shift(); S.disliked = S.disliked.filter(x => x !== i); change(); }
-function change(focus) { save(); board(); show(); if (focus) $('q').focus(); }
+function change(focus) { save(); light(); board(); show(); if (focus) $('q').focus(); }
 
 function board() {
   const b = $('board'); b.replaceChildren(...S.liked.map(i => el('div', { className: 'rail' },
-    el('div', { className: 't big' }, D.films[i][0], el('small', {}, String(D.films[i][1]))),
+    el('div', { className: 't' }, D.films[i][0], el('small', {}, String(D.films[i][1]))),
     Object.assign(el('button', { type: 'button', textContent: '✕', onclick: () => { S.liked = S.liked.filter(x => x !== i); change(true); } }), { ariaLabel: 'Take down ' + D.films[i][0] }))));
   const q = el('input', { id: 'q', type: 'text', autocomplete: 'off', placeholder: S.liked.length ? 'Add another' : 'A film you like' });
   for (const [k, v] of Object.entries({ role: 'combobox', 'aria-label': 'Find a film you like', 'aria-expanded': 'false', 'aria-controls': 'found', 'aria-autocomplete': 'list' })) q.setAttribute(k, v);
@@ -109,6 +107,17 @@ function board() {
   else if (S.disliked.length) start.append(`${S.disliked.length} marked as not for you`, el('button', { type: 'button', textContent: 'Forget those', onclick: () => { S.disliked = []; change(); } }));
 }
 
+// Every genre has a colour. A film wears its own, and the room takes on the colours of the films you like.
+const HUES = { Drama: 262, Comedy: 38, Thriller: 205, Action: 12, Romance: 338, Adventure: 158, Crime: 225, 'Science Fiction': 190, Horror: 352, Family: 28, Fantasy: 288, Mystery: 245, Animation: 172, History: 32, Music: 312, War: 18, Documentary: 140, Western: 24 };
+const genres = i => D.films[i][7].filter((_, n) => n % 2 === 0).map(n => HUES[D.names[n]]).filter(h => h !== undefined);
+const tint = i => { const g = genres(i); return [g[0] ?? 262, g[1] ?? ((g[0] ?? 262) + 50) % 360]; };
+const hex = (h, s, l) => { const a = s * Math.min(l, 1 - l), f = n => { const k = (n + h / 30) % 12; return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0'); }; return '#' + f(0) + f(8) + f(4); };
+const ROOM = $('air').dataset.fluid;
+function light() {
+  const h = [...new Set(S.liked.flatMap(tint))].slice(0, 5);
+  $('air').dataset.fluid = h.length ? [.2, .33, .42, .27, .36].map((l, n) => hex(h[n % h.length] + (n >= h.length ? 14 * n : 0), .68, l)).join() : ROOM;
+}
+
 function reason(w) {
   const p = [];
   if (w.director) p.push('Also directed by ' + w.director);
@@ -120,15 +129,15 @@ function reason(w) {
 
 function show() {
   const list = Reel.recommend(D, S.liked, S.disliked, { from: +$('from').value, lang: $('lang').value, fame: $('fame').value });
-  $('show').replaceChildren(...list.map(r => { const f = D.films[r.id]; return el('article', { className: 'film' },
-    el('h2', { className: 'big', textContent: f[0] }),
-    el('p', {}, [f[1], f[3] ? f[3] + ' minutes' : '', f[2] === 'en' ? '' : lang.of(f[2] === 'cn' ? 'zh' : f[2]), f[4] >= 20 ? 'rated ' + f[5].toFixed(1) + ' of 10' : ''].filter(Boolean).join(', ')),
-    el('p', { className: 'why', textContent: reason(r.why) }), el('p', { textContent: f[6] }),
-    el('div', { className: 'act' }, el('button', { type: 'button', textContent: 'I like this one', onclick: () => like(r.id) }), el('button', { type: 'button', textContent: 'Not for me', onclick: () => { S.disliked.push(r.id); change(); } }))); }));
+  $('show').replaceChildren(...list.map((r, n) => { const f = D.films[r.id], [h, h2] = tint(r.id), card = el('article', { className: 'film' },
+    el('h2', { textContent: f[0] }),
+    el('p', { className: 'meta' }, [f[1], f[3] ? f[3] + ' minutes' : '', f[2] === 'en' ? '' : lang.of(f[2] === 'cn' ? 'zh' : f[2]), f[4] >= 20 ? 'rated ' + f[5].toFixed(1) + ' of 10' : ''].filter(Boolean).join(', ')),
+    el('p', { className: 'why', textContent: reason(r.why) }), el('p', { className: 'plot', textContent: f[6] }),
+    el('div', { className: 'act' }, el('button', { type: 'button', textContent: 'I like this one', onclick: () => like(r.id) }), el('button', { type: 'button', textContent: 'Not for me', onclick: () => { S.disliked.push(r.id); change(); } }))); card.style.cssText = `--n:${n};--h:${h};--h2:${h2}`; return card; }));
   if (!list.length) $('show').append(el('p', { className: 'none', textContent: S.liked.length ? 'Nothing fits. Loosen the choices above.' : 'Your twelve films will appear here.' }));
 }
 ['from', 'lang', 'fame'].forEach(i => $(i).onchange = show);
-board(); show();
+light(); board(); show();
 </script>
 </body>
 </html>

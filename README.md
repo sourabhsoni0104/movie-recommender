@@ -1,8 +1,8 @@
 # Movie recommender
 
-Put films you like on a cinema marquee and get twelve more, each with the reason it was picked.
+Name films you like and get twelve more, each with the reason it was picked.
 
-![The page with Inception on the marquee](docs/page.png)
+![The page with Inception chosen](docs/page.png)
 
 Open `site/index.html` in a browser. Nothing to install, no account, and it works offline.
 
@@ -25,4 +25,4 @@ node --test         # check the recommendations, filters and search
 
 ## Data
 
-The TMDB 5000 dataset: 4,803 films up to early 2017, of which 4,798 have a plot and a date. This project uses TMDB data but is not endorsed or certified by TMDB. League Gothic and Barlow are under the SIL Open Font License.
+The TMDB 5000 dataset: 4,803 films up to early 2017, of which 4,798 have a plot and a date. This project uses TMDB data but is not endorsed or certified by TMDB. The Outfit font is under the SIL Open Font License.
