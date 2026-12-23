@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tonight's programme: films picked from films you like</title>
+<meta name="description" content="Put films you like on the marquee and get twelve more, with the reason for each.">
+<meta name="theme-color" content="#c8102e">
+<style>
+@font-face{font-family:League;src:url(league.woff2);font-display:swap}
+@font-face{font-family:Barlow;src:url(barlow5.woff2);font-weight:500;font-display:swap}
+@font-face{font-family:Barlow;src:url(barlow7.woff2);font-weight:700;font-display:swap}
+*{box-sizing:border-box;margin:0}
+body{font:500 17px/1.5 Barlow,system-ui,sans-serif;color:#111;background:#fff}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #1746d1;outline-offset:2px}
+.w{max-width:1160px;margin:auto;padding:0 22px}
+.big{font-family:League,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.95;letter-spacing:.015em}
+.front{background:#c8102e;color:#fff;padding:34px 0 0}
+.front h1{font-size:clamp(46px,8vw,104px)}
+.front p{font-size:19px;max-width:36em;margin:10px 0 24px}
+.board{background:#fff;color:#111;border:12px solid #111;border-bottom-width:20px;box-shadow:0 0 0 5px #ffc72c;margin-bottom:44px}
+.rail{display:flex;align-items:center;min-height:clamp(66px,9vw,104px);border-bottom:4px solid #111;padding:6px 8px 6px 18px;gap:12px}
+.rail:last-child{border:0}
+.rail .t{flex:1;min-width:0;font-size:clamp(32px,6vw,78px);overflow-wrap:anywhere}
+.rail small{font-size:.42em;margin-left:.35em}
+.rail button{min-width:44px;min-height:44px;border:0;background:none;font-size:26px;line-height:1}
+.rail button:hover{background:#111;color:#fff}
+.find{position:relative;flex:1}
+.find input{width:100%;min-height:56px;border:0;background:none;font-family:League,Impact,sans-serif;text-transform:uppercase;font-size:clamp(28px,5vw,60px);outline-offset:-3px}
+.find input::placeholder{color:#767676;opacity:1}
+.list{position:absolute;z-index:5;left:-8px;right:0;top:100%;background:#111;color:#fff;list-style:none;padding:0}
+.list li{padding:11px 16px;min-height:44px;cursor:pointer;display:flex;justify-content:space-between;gap:16px}
+.list li[aria-selected=true]{background:#ffc72c;color:#111}
+.start{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-bottom:40px;margin-top:-14px}
+.start button,.again{min-height:44px;border:0;background:#111;color:#fff;padding:0 18px;font-weight:700}
+.start button:hover,.again:hover{background:#ffc72c;color:#111}
+.opts{background:#ffc72c;padding:16px 0}
+.opts .w{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+.opts label{display:flex;gap:10px;align-items:center;font-weight:700}
+.opts select{min-height:44px;border:3px solid #111;background:#fff;padding:0 10px;border-radius:0;font-weight:500;max-width:100%}
+.show{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;padding-top:26px;padding-bottom:60px}
+.film{padding:24px 0;border-bottom:4px solid #111;display:flex;flex-direction:column;gap:9px}
+.film h2{font-size:clamp(36px,4.6vw,58px);overflow-wrap:anywhere}
+.film .why{font-weight:700;color:#b00d27}
+.film .act{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.film .act button{min-height:44px;border:3px solid #111;background:#fff;padding:0 16px;font-weight:700}
+.film .act button:hover{background:#111;color:#fff}
+.none{grid-column:1/-1;padding:44px 0;font-size:22px}
+footer{background:#111;color:#fff;padding:30px 0}
+footer p{max-width:60em}
+@media(max-width:760px){.show{grid-template-columns:1fr}.board{border-width:8px;border-bottom-width:14px}.rail{padding-left:10px}.opts label{width:100%;justify-content:space-between}}
+</style>
+</head>
+<body>
+<header class="front"><div class="w">
+  <h1 class="big">What's on tonight?</h1>
+  <p>Put up a film you like, or a few. You get twelve more, each with the reason it was picked.</p>
+  <div class="board" id="board"></div>
+  <div class="start" id="start"></div>
+</div></header>
+<section class="opts" aria-label="Narrow it down"><div class="w">
+  <label>Made <select id="from"><option value="0">any time</option><option value="1980">since 1980</option><option value="2000">since 2000</option><option value="2010">since 2010</option></select></label>
+  <label>Language <select id="lang"><option value="">any</option><option value="en">English</option><option value="other">not English</option></select></label>
+  <label>Show me <select id="fame"><option value="">everything</option><option value="known">well-known films</option><option value="rare">films few people saw</option></select></label>
+</div></section>
+<main class="w show" id="show" aria-live="polite"></main>
+<footer><div class="w"><p>4,798 films up to early 2017, compared by director, cast, themes, genre and plot. Your choices are saved in this browser only. Film data comes from The Movie Database (TMDB). This project is not endorsed or certified by TMDB.</p></div></footer>
+<script src="data.js"></script><script src="recommend.js"></script>
+<script>
+const D = window.DATA, $ = id => document.getElementById(id), KEY = 'programme';
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const id = (t, y) => D.films.findIndex(f => f[0] === t && f[1] === y);
+let S = { liked: [], disliked: [] };
+const key = i => D.films[i].slice(0, 2);
+try { const v = JSON.parse(localStorage.getItem(KEY)); if (v) for (const k of ['liked', 'disliked']) S[k] = v[k].map(x => id(...x)).filter(i => i >= 0); } catch {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ liked: S.liked.map(key), disliked: S.disliked.map(key) })); } catch {} };
+const lang = new Intl.DisplayNames(['en'], { type: 'language' });
+const and = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1);
+
+function like(i) { if (!S.liked.includes(i)) S.liked.push(i); if (S.liked.length > 6) S.liked.shift(); S.disliked = S.disliked.filter(x => x !== i); change(); }
+function change(focus) { save(); board(); show(); if (focus) $('q').focus(); }
+
+function board() {
+  const b = $('board'); b.replaceChildren(...S.liked.map(i => el('div', { className: 'rail' },
+    el('div', { className: 't big' }, D.films[i][0], el('small', {}, String(D.films[i][1]))),
+    Object.assign(el('button', { type: 'button', textContent: '✕', onclick: () => { S.liked = S.liked.filter(x => x !== i); change(true); } }), { ariaLabel: 'Take down ' + D.films[i][0] }))));
+  const q = el('input', { id: 'q', type: 'text', autocomplete: 'off', placeholder: S.liked.length ? 'Add another' : 'A film you like' });
+  for (const [k, v] of Object.entries({ role: 'combobox', 'aria-label': 'Find a film you like', 'aria-expanded': 'false', 'aria-controls': 'found', 'aria-autocomplete': 'list' })) q.setAttribute(k, v);
+  const ul = el('ul', { id: 'found', className: 'list', hidden: true }); ul.setAttribute('role', 'listbox');
+  let hits = [], at = 0;
+  const mark = () => { [...ul.children].forEach((li, n) => li.setAttribute('aria-selected', n === at)); hits.length ? q.setAttribute('aria-activedescendant', 'o' + at) : q.removeAttribute('aria-activedescendant'); };
+  const close = () => { ul.hidden = true; q.setAttribute('aria-expanded', 'false'); };
+  q.oninput = () => {
+    hits = Reel.search(D, q.value).filter(i => !S.liked.includes(i)); at = 0;
+    ul.replaceChildren(...hits.map((i, n) => { const li = el('li', { id: 'o' + n, onpointerdown: e => { e.preventDefault(); like(i); $('q').focus(); } }, el('span', {}, D.films[i][0]), el('span', {}, String(D.films[i][1]))); li.setAttribute('role', 'option'); return li; }));
+    if (!hits.length && q.value.trim()) ul.replaceChildren(el('li', {}, 'Not in the collection. Try another title.'));
+    ul.hidden = !q.value.trim(); q.setAttribute('aria-expanded', String(!ul.hidden)); mark();
+  };
+  q.onkeydown = e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (hits.length) at = (at + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length; mark(); }
+    else if (e.key === 'Enter' && hits.length) { e.preventDefault(); like(hits[at]); $('q').focus(); }
+    else if (e.key === 'Escape') close();
+  };
+  q.onblur = close;
+  b.append(el('div', { className: 'rail' }, el('div', { className: 'find' }, q, ul)));
+  const start = $('start'); start.replaceChildren();
+  if (!S.liked.length) start.append('Or start with', ...[['Spirited Away', 2001], ['The Godfather', 1972], ['Whiplash', 2014], ['Finding Nemo', 2003]].map(([t, y]) => el('button', { type: 'button', textContent: t, onclick: () => like(id(t, y)) })));
+  else if (S.disliked.length) start.append(`${S.disliked.length} marked as not for you`, el('button', { type: 'button', textContent: 'Forget those', onclick: () => { S.disliked = []; change(); } }));
+}
+
+function reason(w) {
+  const p = [];
+  if (w.director) p.push('Also directed by ' + w.director);
+  if (w.cast.length) p.push((p.length ? 'with ' : 'Also with ') + and(w.cast));
+  if (w.themes.length) p.push((p.length ? 'also about ' : 'Also about ') + and(w.themes));
+  if (!p.length && w.genres.length) p.push('Also ' + and(w.genres).toLowerCase());
+  return p.length ? p.join(', ') + '.' : 'A similar story.';
+}
+
+function show() {
+  const list = Reel.recommend(D, S.liked, S.disliked, { from: +$('from').value, lang: $('lang').value, fame: $('fame').value });
+  $('show').replaceChildren(...list.map(r => { const f = D.films[r.id]; return el('article', { className: 'film' },
+    el('h2', { className: 'big', textContent: f[0] }),
+    el('p', {}, [f[1], f[3] ? f[3] + ' minutes' : '', f[2] === 'en' ? '' : lang.of(f[2] === 'cn' ? 'zh' : f[2]), f[4] >= 20 ? 'rated ' + f[5].toFixed(1) + ' of 10' : ''].filter(Boolean).join(', ')),
+    el('p', { className: 'why', textContent: reason(r.why) }), el('p', { textContent: f[6] }),
+    el('div', { className: 'act' }, el('button', { type: 'button', textContent: 'I like this one', onclick: () => like(r.id) }), el('button', { type: 'button', textContent: 'Not for me', onclick: () => { S.disliked.push(r.id); change(); } }))); }));
+  if (!list.length) $('show').append(el('p', { className: 'none', textContent: S.liked.length ? 'Nothing fits. Loosen the choices above.' : 'Your twelve films will appear here.' }));
+}
+['from', 'lang', 'fame'].forEach(i => $(i).onchange = show);
+board(); show();
+</script>
+</body>
+</html>
